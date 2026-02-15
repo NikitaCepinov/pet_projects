@@ -1,0 +1,48 @@
+.grid {
+    --gridColumns: 1;
+
+    display: grid;
+    grid-template-columns: repeat(var(--gridColumns), 1fr);
+    column-gap: 30px;
+    row-gap: 60px;
+
+    @include tablet-s {
+        row-gap: 40px;
+    }
+
+    @include mobile {
+        row-gap: 60px;
+    }
+
+    @for $i from 2 to 12 {
+        &--#{$i} {
+            --gridColumns: #{$i};
+        }
+    }
+
+    &--4 {
+        @include max-tablet {
+            --gridColumns: 2;
+        }
+
+        @include mobile {
+            --gridColumns: 1;
+        }
+
+        &--partners-item-position {
+            gap: 30px;
+            --gridColumns: 4;
+
+            @include tablet-midle {
+                --gridColumns: 2;
+            }
+
+            @include mobile {
+                --gridColumns: 4;
+            }
+        }
+
+    }
+
+
+}

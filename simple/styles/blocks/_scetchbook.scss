@@ -1,0 +1,89 @@
+.scetchbook {
+
+    overflow: hidden;
+
+    &__container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        column-gap: 30px;
+
+        @include max-tablet {
+            position: relative;
+        }
+
+        @include tablet-midle {
+            position: static;
+            flex-direction: column-reverse;
+            row-gap: 10px;
+
+        }
+
+        @include mobile {
+            row-gap: 0px;
+        }
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        row-gap: 30px;
+        align-self: flex-start;
+        padding-top: 24px;
+
+        @include max-tablet {
+            padding-top: 0px;
+            max-width: 330px;
+        }
+
+        @include tablet-midle {
+            max-width: none;
+            align-self: auto;
+        }
+    }
+
+    &__text-wrapper {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        row-gap: 8px;
+
+        @include max-tablet {
+            row-gap: 20px;
+        }
+    }
+
+    &__title {
+        line-height: 1;
+    }
+
+    &__description {
+        line-height: 1.7;
+
+    }
+
+    &__image {
+        height: auto;
+        max-width: 51vw;
+
+        @include max-tablet {
+            position: absolute;
+            right: -80px;
+            top: 0;
+            max-width: 58.46vw;
+        }
+
+        @include tablet-midle {
+            position: static;
+            max-width: 78vw;
+        }
+
+        @include mobile {
+            max-width: 90.62vw;
+
+        }
+    }
+}

@@ -1,0 +1,8 @@
+.action-button {
+    @include square(30px);
+    @include flex-center;
+    @include header-hover;
+    color: var(--color-dark-grey-alt);
+    @include reset-button;
+
+}

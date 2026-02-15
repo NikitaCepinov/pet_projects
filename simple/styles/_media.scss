@@ -1,0 +1,175 @@
+$dekstop-above: 1111px;
+$dekstop: 1110px;
+
+$max-tablet-above: 901px;
+$max-tablet: 900px;
+
+$tablet-above: 769px;
+$tablet: 768px;
+
+$tablet-midle-above: 701px;
+$tablet-midle: 700px;
+
+$tablet-s-above: 577px;
+$tablet-s: 576px;
+
+$max-mobile-above: 501px;
+$max-mobile: 500px;
+
+$mobile-above: 431px;
+$mobile: 431px;
+
+$mobile-s-above: 321px;
+$mobile-s: 320px;
+
+@mixin dekstop {
+    @media(max-width: $dekstop) {
+        @content;
+    }
+}
+
+@mixin dekstop-above {
+    @media(min-width: $dekstop-above) {
+        @content;
+    }
+}
+
+@mixin max-tablet {
+    @media(max-width: $max-tablet) {
+        @content;
+    }
+}
+
+@mixin max-tablet-above {
+    @media(min-width: $max-tablet-above) {
+        @content;
+    }
+}
+
+@mixin tablet {
+    @media(max-width: $tablet) {
+        @content;
+    }
+}
+
+@mixin tablet-above {
+    @media(min-width: $tablet-above) {
+        @content;
+    }
+}
+
+@mixin tablet-midle {
+    @media(max-width: $tablet-midle) {
+        @content;
+    }
+}
+
+@mixin tablet-midle-above {
+    @media(min-width: $tablet-midle-above) {
+        @content;
+    }
+}
+
+@mixin tablet-s {
+    @media(max-width: $tablet-s) {
+        @content;
+    }
+}
+
+@mixin tablet-s-above {
+    @media(min-width: $tablet-s-above) {
+        @content;
+    }
+}
+
+@mixin max-mobile {
+    @media(max-width: $max-mobile) {
+        @content;
+    }
+}
+
+@mixin max-mobile-above {
+    @media(min-width: $max-mobile-above) {
+        @content;
+    }
+}
+
+@mixin mobile {
+    @media(max-width: $mobile) {
+        @content;
+    }
+}
+
+@mixin mobile-above {
+    @media(min-width: $mobile-above) {
+        @content;
+    }
+}
+
+@mixin mobile-s {
+    @media(max-width: $mobile-s) {
+        @content;
+    }
+}
+
+@mixin mobile-s-above {
+    @media(min-width: $mobile-s-above) {
+        @content;
+    }
+}
+
+
+
+@mixin hover {
+    @media(hover: hover) {
+        &:hover {
+            @content;
+        }
+    }
+}
+
+@mixin is-active {
+    @media(hover: hover) {
+        &:active {
+            @content;
+        }
+    }
+}
+
+@mixin is-focus {
+    @media(hover: hover) {
+        &:focus {
+            @content;
+        }
+    }
+}
+
+@mixin hover-pseudo {
+    @media(hover: hover) {
+
+        &:hover::after,
+        &:hover::before {
+            @content;
+        }
+    }
+}
+
+@mixin is-active-pseudo {
+    @media(hover: hover) {
+
+        &:active,
+        &:active {
+            @content;
+        }
+    }
+}
+
+@mixin is-focus-pseudo {
+    @media(hover: hover) {
+
+        &:focus::after,
+        &:focus::before {
+            @content;
+        }
+    }
+}

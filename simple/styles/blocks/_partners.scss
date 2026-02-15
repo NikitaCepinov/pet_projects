@@ -1,0 +1,64 @@
+.partners {
+
+    &__list {
+        align-items: center;
+
+        @include mobile {
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+        }
+
+    }
+
+    &__item {
+        @include flex-center;
+        width: 100%;
+        border: 1px solid var(--color-border-image);
+        padding-inline: 15px;
+
+        height: 135px;
+
+        @include dekstop {
+            height: 110px;
+        }
+
+        @include max-tablet {
+            height: 80px;
+        }
+
+        @include tablet-midle {
+            height: 127px;
+        }
+
+        @include max-mobile {
+            height: 110px;
+        }
+
+        @include mobile {
+            height: 80px;
+            width: 150px;
+            scroll-snap-align: start;
+        }
+    }
+
+    &__image {
+        height: auto;
+
+        &--hahnemuhle {
+            width: clamp(116px, 90%, 197px);
+        }
+
+        &--canson {
+            width: clamp(109px, 84%, 186px);
+        }
+
+          &--royal {
+            width: clamp(132px, 102%, 225px);
+        }
+
+          &--fabriano {
+            width: clamp(123px, 94%, 209px);
+        }
+
+    }
+}

@@ -1,0 +1,134 @@
+@mixin fluid-text-from-dekstop($max: 60, $min: 18) {
+    font-size: clamp(#{$min}px, #{$max / 1440 * 100}vw, #{$max}px);
+}
+
+@mixin fluid-text-from-tablet($max: 50, $min: 16) {
+    font-size: clamp(#{$min}px, #{$max / 768 * 100}vw, #{$max}px);
+}
+
+@mixin fluid-text-from-tablet-s($max: 48, $min: 14) {
+    font-size: clamp(#{$min}px, #{$max / 576 * 100}vw, #{$max}px);
+}
+
+@mixin fluid-width($max, $min, $size) {
+    width: clamp(#{$min}px, #{$max / $size * 100}vw, #{$max}px);
+}
+
+@mixin reset-link {
+    color: inherit;
+
+    &,
+    &:hover {
+        text-decoration: none;
+    }
+}
+
+@mixin reset-button {
+
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+
+}
+
+@mixin flex-center($isInline: false) {
+
+    @if $isInline {
+        display: inline-flex;
+    }
+
+    @else {
+        display: flex;
+    }
+
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin abs-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+}
+
+@mixin square($size) {
+    width: #{$size};
+    aspect-ratio: 1;
+}
+
+@mixin visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    border: 0 !important;
+    padding: 0 !important;
+    white-space: nowrap !important;
+    clip-path: inset(100%) !important;
+    clip: rect(0 0 0 0) !important;
+    overflow: hidden !important;
+}
+
+@mixin header-hover {
+    color: var(--color-dark-grey-alt);
+
+    @include hover {
+        color: var(--color-blue);
+    }
+
+    @include is-active {
+        color: inherit;
+        background-color: var(--color-light-blue);
+    }
+
+    @include is-focus {
+        color: var(--color-dark-blue);
+        background-color: none;
+        outline: none;
+    }
+}
+
+@mixin footer-hover {
+
+    @include hover {
+        color: var(--color-light-blue);
+    }
+
+
+    @include is-focus {
+        color: var(--color-blue);
+        background-color: none;
+        outline: none;
+    }
+
+    @include is-active {
+        background-color: var(--color-blue);
+        color: var(--color-light);
+        border-radius: 2px;
+    }
+}
+
+@mixin header-hover-pseudo {
+
+    @include hover-pseudo {
+        background-color: var(--color-blue);
+        transition-duration: var(--transition-duration);
+    }
+
+    @include is-active-pseudo {
+        background-color: var(--color-light-blue);
+    }
+
+    @include is-focus-pseudo {
+        background-color: var(--color-dark-blue);
+        transition-duration: var(--transition-duration);
+
+    }
+}
+
+@mixin container-position {
+    max-width: calc(var(--container-width) + var(--container-padding-x) * 2);
+    margin-inline: auto;
+    padding-inline: var(--container-padding-x);
+}

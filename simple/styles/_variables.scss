@@ -1,0 +1,50 @@
+:root {
+    --color-light: #FFFFFF;
+
+    --color-grey: #85859B;
+    --color-dark-grey: #666666;
+    --color-light-grey: #B5B5BD;
+    --color-light-grey-alt: #EBEBEB;
+    --color-dark-grey-alt: #4C5866;
+
+    --color-blue: #7875FE;
+    --color-light-blue: #DAD9FB;
+    --color-dark-blue: #4946B4;
+    --color-dark-blue-alt: #4C5866;
+
+    --color-border-under-section: #DDDDDD;
+    --color-border-above: #C0C0C0;
+    --color-border-image: #C4C4C4;
+
+    --border: 1px solid var(--color-blue);
+
+    --font-family-base: 'Roboto', sans-serif;
+
+    --button-height: 70px;
+
+    @include tablet-midle {
+        --button-height: 60px;
+    }
+
+    @include mobile {
+        --button-height: 50px;
+    }
+
+    --container-width: 1110px;
+    --container-padding-x: 40px;
+    --section-padding-y: 90px;
+
+    @include max-tablet {
+        --section-padding-y: 60px;
+    }
+
+    @include tablet-s {
+        --container-padding-x: 33px;
+    }
+
+    @include max-mobile {
+        --container-padding-x: 15px
+    }
+
+    --transition-duration: 0.2s;
+}

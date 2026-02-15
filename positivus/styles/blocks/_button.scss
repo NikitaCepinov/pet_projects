@@ -1,0 +1,35 @@
+.button {
+    --buttonHoverTextColor: var(--color-dark);
+    --buttonHoverBgColor: var(--color-accent);
+
+    @include flex-center(true);
+
+    height: var(--button-height);
+    padding-inline: 35px;
+    font-size: 20px;
+    color: var(--color-light);
+    background-color: var(--color-dark);
+    border-radius: var(--border-radius);
+    border: var(--border);
+
+    @include hover {
+        color: var(--buttonHoverTextColor);
+        background-color: var(--buttonHoverBgColor);
+    }
+
+    &--transparent,
+    &--accent {
+        color: var(--color-dark);
+    }
+
+    &--transparent {
+        background-color: transparent;
+    }
+
+    &--accent {
+        --buttonHoverTextColor: var(--color-accent);
+        --buttonHoverBgColor: var(--color-dark);
+
+        background-color: var(--color-accent);
+    }
+}

@@ -1,0 +1,157 @@
+.max-whiteness {
+
+    position: relative;
+
+    &__container {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        row-gap: 90px;
+
+        @include tablet {
+            row-gap: 40px;
+        }
+
+        @include mobile {
+            row-gap: 60px;
+        }
+    }
+
+    &__header {
+
+        &-list {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            column-gap: 30px;
+
+            @include mobile {
+                flex-direction: column;
+                column-gap: 0px;
+                row-gap: 20px;
+            }
+        }
+
+        &-item {
+            padding-top: 19px;
+            border-top: 2px solid var(--color-border-above);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            column-gap: 30px;
+
+            @include dekstop {
+                flex-direction: column;
+                align-items: start;
+            }
+
+            @include mobile {
+                flex-direction: row;
+                align-items: center;
+            }
+
+        }
+
+        &-image {
+            height: auto;
+
+            @include tablet-s {
+                @include fluid-width(150, 130, 576)
+            }
+        }
+
+        &-body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        &-title,
+        &-description {
+            @include fluid-text-from-tablet(18, 16);
+            text-align: left;
+        }
+
+        &-title {
+            color: var(--color-dark-grey);
+            font-weight: 500;
+        }
+
+    }
+
+    &__main {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        column-gap: 30px;
+
+        @include tablet {
+            column-gap: 10px
+        }
+
+        @include tablet-midle {
+            flex-direction: column;
+            column-gap: 0px;
+            row-gap: 20px;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+    }
+
+    &__image {
+        @include fluid-width(730, 330, 1440);
+        height: auto;
+
+        @include dekstop {
+            align-self: flex-start;
+        }
+
+        @include max-tablet {
+            @include fluid-width(330, 290, 576)
+        }
+
+    }
+
+    &__body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        row-gap: 14px;
+
+        @include max-tablet {
+            min-width: 330px;
+            row-gap: 20px;
+        }
+
+        @include tablet {
+            min-width: auto;
+            @include fluid-width(330, 250, 768);
+        }
+
+        @include tablet-midle {
+            width: auto;
+            row-gap: 14px;
+        }
+
+        @include tablet-s {
+            @include fluid-width(510, 290, 576)
+        }
+
+    }
+
+    &__title {
+        line-height: 1;
+    }
+
+    &__description {
+        line-height: 1.7;
+        display: flex;
+        flex-direction: column;
+        row-gap: 14px;
+        @include fluid-text-from-tablet(18, 16);
+
+        @include tablet-midle {
+            row-gap: 9px;
+        }
+    }
+}

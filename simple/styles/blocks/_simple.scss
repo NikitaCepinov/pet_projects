@@ -1,0 +1,87 @@
+.simple {
+
+    &__container {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        column-gap: 30px;
+        position: relative;
+
+        @include tablet {
+            column-gap: 15px;
+        }
+    }
+
+
+    &__main {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: flex-start;
+        row-gap: 30px;
+        max-width: 445px;
+
+        @include max-tablet {
+            max-width: clamp(290px, 50.78vw, 390px);
+        }
+
+        @include tablet-s {
+            row-gap: 20px;
+        }
+
+        @include mobile {
+            row-gap: 15px;
+        }
+    }
+
+    &__title {
+        color: var(--color-dark-blue-alt);
+        line-height: 1;
+        padding-left: 5px;
+
+        @include max-mobile {
+            padding-left: 1px;
+        }
+
+
+    }
+
+    &__description {
+        @include tablet-s {
+            @include fluid-text-from-tablet-s(16, 14);
+        }
+
+    }
+
+    &__image {
+
+        height: auto;
+        max-width: 37.5vw;
+        margin-top: -70px;
+        position: absolute;
+        right: 0;
+        top: 0;
+        padding-right: var(--container-padding-x);
+
+        @include dekstop {
+            margin-top: 0px;
+        }
+
+        @include tablet {
+            width: 35vw;
+        }
+
+        @include tablet-s {
+            margin-top: -40px;
+            width: 33.85vw;
+        }
+
+        @include max-mobile {
+            width: 29vw;
+        }
+
+        @include mobile {
+            display: none;
+        }
+    }
+}

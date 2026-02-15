@@ -1,0 +1,33 @@
+.section {
+
+    padding-block: var(--section-padding-y);
+
+    &--simple-padding-y {
+        padding-block: 130px;
+
+        @include dekstop {
+            padding-block: 65px;
+        }
+
+        @include tablet-s {
+            padding-block: 60px;
+        }
+
+        @include mobile {
+            padding-block: 50px;
+        }
+
+    }
+
+    &--scetchbook-top-padding-y {
+        @include max-tablet-above {
+            padding-block: 0px;
+            padding-top: var(--section-padding-y);
+        }
+    }
+
+    &--max-whiteness-bg-color,
+    &--partners-bg-color {
+        background-color: var(--color-light-grey-alt);
+    }
+}

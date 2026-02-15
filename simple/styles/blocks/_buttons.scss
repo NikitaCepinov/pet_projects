@@ -1,0 +1,36 @@
+.button {
+    @include reset-button;
+    @include flex-center(true);
+    width: 255px;
+    font-size: 20px;
+    height: var(--button-height);
+    border: var(--border);
+    color: var(--color-blue);
+
+    @include tablet-midle{
+        width: 196px;
+    }
+
+    @include mobile {
+        width: 144px;
+        font-size: 18px;
+    }
+
+    @include hover {
+        background-color: var(--color-blue);
+        color: var(--color-light)
+    }
+
+    @include is-focus {
+        background-color: var(--color-light-blue);
+        color: var(--color-blue);
+        border-color: var(--color-blue);
+    }
+
+    @include is-active {
+        background-color: var(--color-dark-blue);
+        border: var(--color-dark-blue);
+        color: var(--color-light)
+    }
+
+}

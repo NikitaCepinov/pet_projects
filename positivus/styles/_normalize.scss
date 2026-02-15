@@ -1,0 +1,124 @@
+/* Нормализация блочной модели */
+*,
+*::after,
+*::before {
+    box-sizing: border-box;
+}
+
+/** 
+    Убираем внутренние отступы слева тегам списка,
+    у которых есть атрибут класс 
+*/
+:where(ul, ol):where([class]) {
+    padding-left: 0;
+}
+
+/* Едиственные html-теги,
+Браузеры добавляют margin:
+body, blockquote, figure */
+body,
+:where(blockquote, figure):where([class]) {
+    margin: 0;
+}
+
+/* Убираем вертикальные margin */
+:where(h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    ul,
+    ol,
+    dl):where([class]) {
+    margin-block: 0;
+}
+
+:where(dd[class]) {
+    margin-left: 0;
+}
+
+:where(fieldset[class]) {
+    margin-left: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Убираем маркеры у элементов списка */
+:where(ul[class]) {
+    list-style: none;
+}
+
+/* 
+Обнуляем вертикальные внешние отступы параграфа,
+объявляем локальную переменную для внешнего отступа вниз, 
+чтобы избежать взаимодействия с более сложным селектором
+*/
+
+p {
+    --paragraphMarginBottom: 24px;
+    margin-block: 0;
+}
+
+/*
+Внешний отступ для параграфа без атрибута class,
+который расположен не последним среди своих соседних элементов
+*/
+p:where(:not([class]):not(:last-child)){
+    margin-bottom: var(--paragraphMarginBottom);
+}
+
+/* Упрощаем работу с изображениями */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* Наследование для полей ввода */
+input,
+textarea,
+select,
+button {
+    font: inherit;
+}
+
+html {
+    /*    Пригодится в большинстве ситуаций, например, 
+когда понадобится прижать футер к низу страницы */
+    height: 100%;
+    /*     Плавный скролл */
+    scroll-behavior: smooth;
+}
+
+body {
+    /*    Пригодится в большинстве ситуаций, например, 
+когда понадобится прижать футер к низу страницы */
+    min-height: 100%;
+    /*    Унифицированный интерлиньяж */
+    line-height: 1.5;
+}
+
+/* 
+Приводим к единому цвету svg-элементы 
+*/
+svg *[fill] {fill: currentColor;}
+svg *[stroke] {stroke: currentColor;}
+
+/* 
+Чиним баг задержки смены цвета при взаимодействии с svg-элементами 
+*/
+svg * {
+    transition-property: fill, stroke;
+}
+
+/* Удаляем все анимации для людей, кто
+их не использует */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

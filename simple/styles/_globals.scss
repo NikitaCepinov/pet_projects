@@ -1,0 +1,67 @@
+body {
+    font-size: 18px;
+
+    @include tablet {
+        @include fluid-text-from-tablet(18, 16);
+    }
+
+    font-family: 'Roboto';
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-grey);
+    background-color: var(--color-light);
+    overflow-x: hidden;
+}
+
+a,
+button,
+input,
+textarea,
+svg * {
+    transition-duration: var(--transition-duration);
+}
+
+a {
+    @include reset-link;
+    @include header-hover;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 400;
+    color: var(--color-dark-grey);
+}
+
+h1 {
+
+    @include fluid-text-from-dekstop(60, 50);
+
+    @include tablet {
+        @include fluid-text-from-tablet(50, 30)
+    }
+
+    @include tablet-s {
+        @include fluid-text-from-tablet-s(38, 30);
+    }
+}
+
+h2 {
+    @include fluid-text-from-dekstop(40, 30);
+
+    @include tablet {
+        @include fluid-text-from-tablet(30, 24)
+    }
+
+}
+
+h3 {
+    font-size: 30px;
+
+    @include tablet {
+        @include fluid-text-from-tablet(30, 24)
+    }
+}
